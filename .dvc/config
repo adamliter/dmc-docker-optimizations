@@ -1,0 +1,4 @@
+# -*- mode: conf-unix; coding: utf-8; -*-
+[core]
+    analytics = false
+    autostage = true

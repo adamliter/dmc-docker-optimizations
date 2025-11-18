@@ -1,0 +1,26 @@
+schema: '2.0'
+stages:
+  fetch_data:
+    cmd: uv run python -m dmc_docker_optimizations.fetch_data --repo-id 
+      fancyzhx/ag_news --train-file data/train-00000-of-00001.parquet 
+      --test-file data/test-00000-of-00001.parquet
+    deps:
+    - path: src/dmc_docker_optimizations/fetch_data.py
+      hash: md5
+      md5: 18600fe4bc5d85398abad16c17962bc0
+      size: 838
+    params:
+      params.yaml:
+        fetch_data:
+          repo_id: fancyzhx/ag_news
+          train_file: data/train-00000-of-00001.parquet
+          test_file: data/test-00000-of-00001.parquet
+    outs:
+    - path: data/test-00000-of-00001.parquet
+      hash: md5
+      md5: 3d8861195d2a365e37ee9b22c4de95f8
+      size: 1234829
+    - path: data/train-00000-of-00001.parquet
+      hash: md5
+      md5: cb98f5dd496713c1818aa88e8f9e3dd6
+      size: 18585438

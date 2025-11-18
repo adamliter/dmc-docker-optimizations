@@ -1,0 +1,2 @@
+# -*- mode: gitattributes; coding: utf-8; fill-column: 80; -*-
+*.parquet filter=lfs diff=lfs merge=lfs -text

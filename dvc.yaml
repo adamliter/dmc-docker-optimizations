@@ -1,0 +1,18 @@
+# -*- mode: yaml; coding: utf-8; fill-column: 80 -*-
+---
+stages:
+  fetch_data:
+    cmd: >-
+      uv run python -m dmc_docker_optimizations.fetch_data
+      --repo-id ${fetch_data.repo_id}
+      --train-file ${fetch_data.train_file}
+      --test-file ${fetch_data.test_file}
+    params:
+      - fetch_data
+    deps:
+      - src/dmc_docker_optimizations/fetch_data.py
+    outs:
+      - ${fetch_data.train_file}:
+          cache: false
+      - ${fetch_data.test_file}:
+          cache: false

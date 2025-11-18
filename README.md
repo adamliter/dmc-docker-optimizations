@@ -24,6 +24,27 @@ Make sure that you also configure `pre-commit`:
 uv run pre-commit install
 ```
 
+## Git LFS and DVC
+
+This repo uses `dvc` to define a data and model training pipeline. Ideally, we'd
+also use it to track the data and trained models. However, because this a repo
+for demonstration purposes without an actual S3 bucket or the like (because I'm
+too cheap to pay for that), we will instead use Git LFS to track data and
+trained model files. This requires that we set `cache` to `false` for the
+artifacts defined in the `dvc.yaml` pipeline.
+
+If you don't have Git LFS installed, then run:
+
+``` sh
+brew install git-lfs
+```
+
+And after you clone this repo, be sure to run:
+
+``` sh
+git lfs install
+```
+
 
 <!-- links -->
 [meetup]: https://www.meetup.com/denver-mlops-community/events/311881081/

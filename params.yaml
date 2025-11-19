@@ -4,3 +4,7 @@ fetch_data:
   repo_id: "fancyzhx/ag_news"
   train_file: "data/train-00000-of-00001.parquet"
   test_file: "data/test-00000-of-00001.parquet"
+preprocess_data:
+  train_out: "data/processed/train.parquet"
+  val_out: "data/processed/val.parquet"
+  val_size: 0.2

@@ -24,3 +24,32 @@ stages:
       hash: md5
       md5: cb98f5dd496713c1818aa88e8f9e3dd6
       size: 18585438
+  preprocess_data:
+    cmd: uv run python -m dmc_docker_optimizations.preprocess_data --train-file 
+      data/train-00000-of-00001.parquet --train-out data/processed/train.parquet
+      --val-out data/processed/val.parquet --val-size 0.2
+    deps:
+    - path: data/train-00000-of-00001.parquet
+      hash: md5
+      md5: cb98f5dd496713c1818aa88e8f9e3dd6
+      size: 18585438
+    - path: src/dmc_docker_optimizations/preprocess_data.py
+      hash: md5
+      md5: 372cb7ac5f5451eb345b7227a8665473
+      size: 1128
+    params:
+      params.yaml:
+        fetch_data.train_file: data/train-00000-of-00001.parquet
+        preprocess_data:
+          train_out: data/processed/train.parquet
+          val_out: data/processed/val.parquet
+          val_size: 0.2
+    outs:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 56837d4bf7703319e6c433febfe0d0a5
+      size: 9151991
+    - path: data/processed/val.parquet
+      hash: md5
+      md5: 451c19a1802808e00ed137de2cf0a3e7
+      size: 2183068

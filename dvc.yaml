@@ -16,3 +16,21 @@ stages:
           cache: false
       - ${fetch_data.test_file}:
           cache: false
+  preprocess_data:
+    cmd: >-
+      uv run python -m dmc_docker_optimizations.preprocess_data
+      --train-file ${fetch_data.train_file}
+      --train-out ${preprocess_data.train_out}
+      --val-out ${preprocess_data.val_out}
+      --val-size ${preprocess_data.val_size}
+    params:
+      - fetch_data.train_file
+      - preprocess_data
+    deps:
+      - ${fetch_data.train_file}
+      - src/dmc_docker_optimizations/preprocess_data.py
+    outs:
+      - ${preprocess_data.train_out}:
+          cache: false
+      - ${preprocess_data.val_out}:
+          cache: false

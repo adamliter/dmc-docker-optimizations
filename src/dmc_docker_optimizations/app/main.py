@@ -4,13 +4,16 @@ from contextlib import asynccontextmanager
 from enum import IntEnum
 from typing import Optional
 
-import torch
+import numpy as np
 from fastapi import FastAPI
+from onnxruntime import InferenceSession
 from pydantic import BaseModel, field_serializer
 from transformers import RobertaTokenizerFast
 
-from ..model.nn import AgNewsClassifier
-from ..train import N_CLASSES
+ORT_PROVIDERS = [
+    ("CPUExecutionProvider", {}),
+]
+
 
 _logger = logging.getLogger(__name__)
 
@@ -38,34 +41,20 @@ class AgClassificationOutput(BaseModel):
             return prediction.name
 
 
-MODEL_NAME: str = "FacebookAI/roberta-base"
 MAX_LENGTH: int = 512
+
+
+def sigmoid(x: "np.ndarray") -> "np.ndarray":
+    return 1.0 / (1.0 + np.exp(-x))
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if torch.cuda.is_available():
-        device = torch.device("cuda")
-    elif torch.cuda.is_available():
-        device = torch.device("mps")
-    else:
-        device = torch.device("cpu")
-
     app.state.models = {}
-
-    app.state.models["model"] = AgNewsClassifier(
-        n_classes=N_CLASSES,
-        dropout_rate=0.5,
-        hidden_size=50,
-        model_name=MODEL_NAME,
-        freeze_bert_base=True,
+    app.state.models["ort_session"] = InferenceSession(
+        ("model/model.onnx"),
+        providers=ORT_PROVIDERS,
     )
-    app.state.models["model"].load_state_dict(
-        torch.load("model/model.pt", weights_only=True, map_location="cpu")
-    )
-    app.state.models["model"].to(device)
-    app.state.models["model"].eval()
-
     app.state.models["tokenizer"] = RobertaTokenizerFast.from_pretrained(
         "FacebookAI/roberta-base"
     )
@@ -83,22 +72,26 @@ async def predict(classification_input: AgClassificationInput):
     _logger.info("Tokenizing input")
     encoding = app.state.models["tokenizer"](
         text=classification_input.text,
-        return_tensors="pt",
+        return_tensors="np",
         max_length=MAX_LENGTH,
         padding="max_length",
         truncation=True,
     )
 
     _logger.info("Running through neural network")
-    logits = app.state.models["model"](
-        input_ids=encoding["input_ids"], attention_mask=encoding["attention_mask"]
-    )
+    ort_inputs = {
+        "input_ids": encoding["input_ids"],
+        "attention_mask": encoding["attention_mask"],
+    }
 
-    with torch.no_grad():
-        probs = torch.sigmoid(logits)
-        _, preds = torch.max(probs, dim=1)
+    logits = np.array(app.state.models["ort_session"].run(None, ort_inputs)).squeeze(
+        axis=0
+    )
+    probs = sigmoid(logits)
 
     _logger.info("Probs are %(p)s", {"p": probs[0].tolist()})
+
+    preds = np.argmax(probs)
 
     return AgClassificationOutput(prediction=ClassEnum(int(preds.item())))
 

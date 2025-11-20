@@ -5,10 +5,10 @@ WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --compile-bytecode --no-editable --no-install-project
+    uv sync --locked --compile-bytecode --no-dev --no-editable --no-install-project
 ADD . /app
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-editable --compile-bytecode
+    uv sync --locked --no-dev --no-editable --compile-bytecode
 
 FROM python:3.13-slim
 COPY --from=builder --chown=app:app /app/.venv /app/.venv

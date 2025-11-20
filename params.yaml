@@ -8,3 +8,12 @@ preprocess_data:
   train_out: "data/processed/train.parquet"
   val_out: "data/processed/val.parquet"
   val_size: 0.2
+train:
+  max_length: 512
+  dropout_rate: 0.5
+  hidden_size: 50
+  model_name: "FacebookAI/roberta-base"
+  batch_size: 24
+  learning_rate: 0.00001
+  num_epochs: 2
+  model_out_path: "model/model.pt"

@@ -53,3 +53,48 @@ stages:
       hash: md5
       md5: 451c19a1802808e00ed137de2cf0a3e7
       size: 2183068
+  train:
+    cmd: uv run python -m dmc_docker_optimizations.train --train-path 
+      data/processed/train.parquet --val-path data/processed/val.parquet 
+      --max-length 512 --dropout-rate 0.5 --hidden-size 50 --model-name 
+      FacebookAI/roberta-base --freeze-bert-base --batch-size 24 --learning-rate
+      1e-05 --num-epochs 2 --model-out-path model/model.pt
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 56837d4bf7703319e6c433febfe0d0a5
+      size: 9151991
+    - path: data/processed/val.parquet
+      hash: md5
+      md5: 451c19a1802808e00ed137de2cf0a3e7
+      size: 2183068
+    - path: src/dmc_docker_optimizations/model/data.py
+      hash: md5
+      md5: 7f235c4010858335243619a814396801
+      size: 1160
+    - path: src/dmc_docker_optimizations/model/nn.py
+      hash: md5
+      md5: 2dc068ab3f8b55547631cc0010a9ed1b
+      size: 1204
+    - path: src/dmc_docker_optimizations/train.py
+      hash: md5
+      md5: d5a9cf5eaec3ffc60998ac77e9de91b7
+      size: 4568
+    params:
+      params.yaml:
+        preprocess_data.train_out: data/processed/train.parquet
+        preprocess_data.val_out: data/processed/val.parquet
+        train:
+          max_length: 512
+          dropout_rate: 0.5
+          hidden_size: 50
+          model_name: FacebookAI/roberta-base
+          batch_size: 24
+          learning_rate: 1e-05
+          num_epochs: 2
+          model_out_path: model/model.pt
+    outs:
+    - path: model/model.pt
+      hash: md5
+      md5: db2ad6b69c39a3d16b71b12973379de2
+      size: 498803719

@@ -34,3 +34,30 @@ stages:
           cache: false
       - ${preprocess_data.val_out}:
           cache: false
+  train:
+    cmd: >-
+      uv run python -m dmc_docker_optimizations.train
+      --train-path ${preprocess_data.train_out}
+      --val-path ${preprocess_data.val_out}
+      --max-length ${train.max_length}
+      --dropout-rate ${train.dropout_rate}
+      --hidden-size ${train.hidden_size}
+      --model-name ${train.model_name}
+      --freeze-bert-base
+      --batch-size ${train.batch_size}
+      --learning-rate ${train.learning_rate}
+      --num-epochs ${train.num_epochs}
+      --model-out-path ${train.model_out_path}
+    params:
+      - preprocess_data.train_out
+      - preprocess_data.val_out
+      - train
+    deps:
+      - ${preprocess_data.train_out}
+      - ${preprocess_data.val_out}
+      - src/dmc_docker_optimizations/train.py
+      - src/dmc_docker_optimizations/model/data.py
+      - src/dmc_docker_optimizations/model/nn.py
+    outs:
+      - ${train.model_out_path}:
+          cache: false

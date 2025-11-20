@@ -37,6 +37,7 @@ lint = [
 offline = [
     "dvc>=3.64.0",
     "huggingface-hub>=0.36.0",
+    "onnxscript>=0.5.6",
     "polars>=1.35.2",
     "scikit-learn>=1.7.2",
     "typer>=0.20.0",

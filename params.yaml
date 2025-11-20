@@ -17,3 +17,5 @@ train:
   learning_rate: 0.00001
   num_epochs: 2
   model_out_path: "model/model.pt"
+export_to_onnx:
+  model_onnx_file_out: "model/model.onnx"

@@ -61,3 +61,26 @@ stages:
     outs:
       - ${train.model_out_path}:
           cache: false
+  export_to_onnx:
+    cmd: >-
+      uv run python -m dmc_docker_optimizations.model.export_onnx
+      --model-file-name ${train.model_out_path}
+      --model-onnx-file-out ${export_to_onnx.model_onnx_file_out}
+      --max-length ${train.max_length}
+      --dropout-rate ${train.dropout_rate}
+      --hidden-size ${train.hidden_size}
+      --model-name ${train.model_name}
+      --freeze-bert-base
+    params:
+      - train.model_out_path
+      - train.max_length
+      - train.dropout_rate
+      - train.hidden_size
+      - train.model_name
+      - export_to_onnx
+    deps:
+      - src/dmc_docker_optimizations/model/export_onnx.py
+      - ${train.model_out_path}
+    outs:
+      - ${export_to_onnx.model_onnx_file_out}:
+          cache: false

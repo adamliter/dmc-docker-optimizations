@@ -98,3 +98,31 @@ stages:
       hash: md5
       md5: db2ad6b69c39a3d16b71b12973379de2
       size: 498803719
+  export_to_onnx:
+    cmd: uv run python -m dmc_docker_optimizations.model.export_onnx 
+      --model-file-name model/model.pt --model-onnx-file-out model/model.onnx 
+      --max-length 512 --dropout-rate 0.5 --hidden-size 50 --model-name 
+      FacebookAI/roberta-base --freeze-bert-base
+    deps:
+    - path: model/model.pt
+      hash: md5
+      md5: db2ad6b69c39a3d16b71b12973379de2
+      size: 498803719
+    - path: src/dmc_docker_optimizations/model/export_onnx.py
+      hash: md5
+      md5: 92fff44bc5ce94170978430192e444bc
+      size: 1824
+    params:
+      params.yaml:
+        export_to_onnx:
+          model_onnx_file_out: model/model.onnx
+        train.dropout_rate: 0.5
+        train.hidden_size: 50
+        train.max_length: 512
+        train.model_name: FacebookAI/roberta-base
+        train.model_out_path: model/model.pt
+    outs:
+    - path: model/model.onnx
+      hash: md5
+      md5: c38ecca2e65a8b34eead9c51cf546f33
+      size: 1474326

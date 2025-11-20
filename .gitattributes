@@ -1,3 +1,5 @@
 # -*- mode: gitattributes; coding: utf-8; fill-column: 80; -*-
 *.parquet filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.onnx.data filter=lfs diff=lfs merge=lfs -text

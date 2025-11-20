@@ -13,7 +13,6 @@ from ..model.nn import AgNewsClassifier
 from ..train import N_CLASSES
 
 _logger = logging.getLogger(__name__)
-logging.basicConfig(level="INFO")
 
 
 class ClassEnum(IntEnum):
@@ -102,3 +101,32 @@ async def predict(classification_input: AgClassificationInput):
     _logger.info("Probs are %(p)s", {"p": probs[0].tolist()})
 
     return AgClassificationOutput(prediction=ClassEnum(int(preds.item())))
+
+
+def main(app: "FastAPI" = app) -> None:
+    import argparse
+    from logging import captureWarnings
+
+    import uvicorn
+
+    from . import LOGGING_CONFIG
+
+    captureWarnings(True)
+    logging.basicConfig(level="INFO")
+
+    parser = argparse.ArgumentParser(description="Ag News Classifier")
+    parser.add_argument(
+        "--port", dest="port", default=8080, help="The port to run the server on."
+    )
+    parser.add_argument(
+        "--host",
+        dest="host",
+        default="0.0.0.0",
+        help="The host address for the server.",
+    )
+
+    args = parser.parse_args()
+
+    uvicorn.run(
+        app, host=str(args.host), port=int(args.port), log_config=LOGGING_CONFIG
+    )

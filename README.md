@@ -45,6 +45,12 @@ And after you clone this repo, be sure to run:
 git lfs install
 ```
 
+## Building the Docker image
+
+``` sh
+docker build -t dmc_docker_optimizations:basic .
+docker run -d -p 8080:8080 dmc_docker_optimizations:basic
+```
 
 <!-- links -->
 [meetup]: https://www.meetup.com/denver-mlops-community/events/311881081/

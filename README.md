@@ -48,8 +48,8 @@ git lfs install
 ## Building the Docker image
 
 ``` sh
-docker build -t dmc_docker_optimizations:no-dev .
-docker run -d -p 8080:8080 dmc_docker_optimizations:no-dev
+docker build -t dmc_docker_optimizations:no-dev-and-package-hygiene .
+docker run -d -p 8080:8080 dmc_docker_optimizations:no-dev-and-package-hygiene
 ```
 
 <!-- links -->

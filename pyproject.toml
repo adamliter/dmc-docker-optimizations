@@ -12,11 +12,9 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]>=0.121.3",
     "orjson>=3.11.4",
-    "polars>=1.35.2",
     "protobuf>=6.33.1",
     "pydantic>=2.12.4",
     "python-json-logger>=4.0.0",
-    "scikit-learn>=1.7.2",
     "transformers[torch]>=4.57.1",
     "uvicorn>=0.38.0",
 ]
@@ -39,6 +37,8 @@ lint = [
 offline = [
     "dvc>=3.64.0",
     "huggingface-hub>=0.36.0",
+    "polars>=1.35.2",
+    "scikit-learn>=1.7.2",
     "typer>=0.20.0",
 ]
 test = [

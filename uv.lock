@@ -569,11 +569,9 @@ source = { editable = "." }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "orjson" },
-    { name = "polars" },
     { name = "protobuf" },
     { name = "pydantic" },
     { name = "python-json-logger" },
-    { name = "scikit-learn" },
     { name = "transformers", extra = ["torch"] },
     { name = "uvicorn" },
 ]
@@ -583,10 +581,12 @@ dev = [
     { name = "dvc" },
     { name = "huggingface-hub" },
     { name = "numpy" },
+    { name = "polars" },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
+    { name = "scikit-learn" },
     { name = "ty" },
     { name = "typer" },
 ]
@@ -598,6 +598,8 @@ lint = [
 offline = [
     { name = "dvc" },
     { name = "huggingface-hub" },
+    { name = "polars" },
+    { name = "scikit-learn" },
     { name = "typer" },
 ]
 test = [
@@ -610,11 +612,9 @@ test = [
 requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.121.3" },
     { name = "orjson", specifier = ">=3.11.4" },
-    { name = "polars", specifier = ">=1.35.2" },
     { name = "protobuf", specifier = ">=6.33.1" },
     { name = "pydantic", specifier = ">=2.12.4" },
     { name = "python-json-logger", specifier = ">=4.0.0" },
-    { name = "scikit-learn", specifier = ">=1.7.2" },
     { name = "transformers", extras = ["torch"], specifier = ">=4.57.1" },
     { name = "uvicorn", specifier = ">=0.38.0" },
 ]
@@ -624,10 +624,12 @@ dev = [
     { name = "dvc", specifier = ">=3.64.0" },
     { name = "huggingface-hub", specifier = ">=0.36.0" },
     { name = "numpy", specifier = ">=2.3.5" },
+    { name = "polars", specifier = ">=1.35.2" },
     { name = "pre-commit", specifier = ">=4.4.0" },
     { name = "pytest", specifier = ">=9.0.1" },
     { name = "pytest-cov", specifier = ">=7.0.0" },
     { name = "ruff", specifier = ">=0.14.5" },
+    { name = "scikit-learn", specifier = ">=1.7.2" },
     { name = "ty", specifier = ">=0.0.1a26" },
     { name = "typer", specifier = ">=0.20.0" },
 ]
@@ -639,6 +641,8 @@ lint = [
 offline = [
     { name = "dvc", specifier = ">=3.64.0" },
     { name = "huggingface-hub", specifier = ">=0.36.0" },
+    { name = "polars", specifier = ">=1.35.2" },
+    { name = "scikit-learn", specifier = ">=1.7.2" },
     { name = "typer", specifier = ">=0.20.0" },
 ]
 test = [
